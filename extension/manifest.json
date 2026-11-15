@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "YTDEV Cookie Bridge",
+  "version": "1.0.0",
+  "description": "Sends your signed-in YouTube session to YTDEV so a download can pass YouTube's human check.",
+  "permissions": [
+    "cookies",
+    "activeTab",
+    "clipboardWrite"
+  ],
+  "host_permissions": [
+    "https://*.youtube.com/*",
+    "https://ytdev-three.vercel.app/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "YTDEV Cookie Bridge"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://ytdev-three.vercel.app/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

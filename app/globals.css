@@ -1,0 +1,304 @@
+@import "tailwindcss";
+
+/* ============================================================
+   YTDEV — design tokens
+   A post-brutalist kinetic system: warm paper ink on true void,
+   one acid accent, hairlines everywhere, oversized display type.
+   ============================================================ */
+
+@theme {
+  --color-void: #07070a;
+  --color-void-2: #0b0b0f;
+  --color-ink: #edeae3;
+  --color-ash: #8b8b84;
+  --color-line: rgba(237, 234, 227, 0.14);
+  --color-line-soft: rgba(237, 234, 227, 0.07);
+  --color-acid: #c7ff2e;
+  --color-acid-dim: #9ccf12;
+  --color-flame: #ff3d00;
+  --color-ice: #9ff5ff;
+
+  --font-display: var(--font-bricolage), "Bricolage Grotesque", system-ui, sans-serif;
+  --font-sans: var(--font-instrument), "Instrument Sans", system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), "JetBrains Mono", ui-monospace, monospace;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+:root {
+  --nav-h: 72px;
+  color-scheme: dark;
+}
+
+* {
+  border-color: var(--color-line);
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: auto;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+body {
+  background: var(--color-void);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01" 1, "cv01" 1;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--color-acid);
+  color: #07070a;
+}
+
+/* Raw focus, never removed */
+:focus-visible {
+  outline: 2px solid var(--color-acid);
+  outline-offset: 3px;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #050507;
+}
+::-webkit-scrollbar-thumb {
+  background: #26262c;
+  border: 2px solid #050507;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-acid);
+}
+
+/* ---------- type primitives ---------- */
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 0.82;
+  text-transform: uppercase;
+  font-variation-settings: "wdth" 100, "opsz" 96;
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-ash);
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.outline-text {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(237, 234, 227, 0.32);
+}
+
+.acid {
+  color: var(--color-acid);
+}
+
+/* ---------- surfaces ---------- */
+
+.hairline {
+  border: 1px solid var(--color-line);
+}
+
+.grid-lines {
+  background-image:
+    linear-gradient(to right, var(--color-line-soft) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-line-soft) 1px, transparent 1px);
+  background-size: 88px 88px;
+}
+
+.noise::after {
+  content: "";
+  position: fixed;
+  inset: -50%;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 6s steps(6) infinite;
+  will-change: transform;
+}
+
+@keyframes grain {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-3%, 2%); }
+  40% { transform: translate(2%, -4%); }
+  60% { transform: translate(-2%, -2%); }
+  80% { transform: translate(3%, 3%); }
+}
+
+/* ---------- marquee ---------- */
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee var(--marquee-duration, 42s) linear infinite;
+}
+
+.marquee-track[data-direction="reverse"] {
+  animation-direction: reverse;
+}
+
+.marquee-host:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+/* ---------- reveal ---------- */
+
+.reveal-mask {
+  overflow: hidden;
+  display: inline-block;
+  vertical-align: bottom;
+}
+
+.reveal-inner {
+  display: inline-block;
+  transform: translateY(110%);
+  transition: transform 900ms var(--ease-out-expo);
+}
+.reveal-mask.is-in .reveal-inner {
+  transform: translateY(0);
+}
+
+/* word swap for the hero tagline */
+@keyframes caret {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+.caret {
+  display: inline-block;
+  width: 0.5ch;
+  background: var(--color-acid);
+  animation: caret 1.05s steps(1) infinite;
+  align-self: stretch;
+}
+
+/* magnetic button sheen */
+.sheen {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.sheen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 30%, rgba(7, 7, 10, 0.22) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 700ms var(--ease-out-expo);
+}
+.sheen:hover::before {
+  transform: translateX(120%);
+}
+
+/* diagonal stripes for utility bands */
+.stripes {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(199, 255, 46, 0.9) 0 10px,
+    transparent 10px 20px
+  );
+}
+
+/* spinning badge */
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+.spin-slow {
+  animation: spin-slow 18s linear infinite;
+}
+
+/* blinking status dot */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(199, 255, 46, 0.55); }
+  50% { opacity: 0.55; box-shadow: 0 0 0 6px rgba(199, 255, 46, 0); }
+}
+.status-dot {
+  animation: pulse-dot 2.2s var(--ease-out-expo) infinite;
+}
+
+/* scanning line for the app panel */
+@keyframes scan {
+  0% { transform: translateY(-100%); opacity: 0; }
+  12% { opacity: 1; }
+  88% { opacity: 1; }
+  100% { transform: translateY(1200%); opacity: 0; }
+}
+.scanline {
+  animation: scan 3.4s var(--ease-in-out-quart) infinite;
+}
+
+/* ---------- app table ---------- */
+
+.fmt-row {
+  transition: background-color 180ms ease, color 180ms ease;
+}
+.fmt-row:hover {
+  background: rgba(199, 255, 46, 0.06);
+}
+.fmt-row[data-selected="true"] {
+  background: var(--color-acid);
+  color: #07070a;
+}
+.fmt-row[data-selected="true"] .label,
+.fmt-row[data-selected="true"] .mono {
+  color: #07070a;
+}
+
+/* thin scroll area */
+.thin-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: #2a2a30;
+}
+
+/* hide native cursor only where the custom one is active */
+@media (pointer: fine) {
+  .cursor-none-desktop,
+  .cursor-none-desktop * {
+    cursor: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .reveal-inner {
+    transform: none !important;
+  }
+}

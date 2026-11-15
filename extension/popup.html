@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      :root { color-scheme: dark; }
+      body {
+        margin: 0;
+        width: 300px;
+        background: #0a0a0a;
+        color: #ededed;
+        font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+      header {
+        padding: 14px 16px 10px;
+        border-bottom: 1px solid #1e1e1e;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        font-size: 10px;
+        color: #8b8b8b;
+      }
+      main { padding: 14px 16px 16px; }
+      p { margin: 0 0 12px; color: #b9b9b9; font-size: 12px; }
+      button {
+        width: 100%;
+        padding: 10px 12px;
+        margin-bottom: 8px;
+        border: 1px solid #c6f24e;
+        background: #c6f24e;
+        color: #0a0a0a;
+        font: 600 11px/1 ui-monospace, monospace;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        cursor: pointer;
+      }
+      button.secondary {
+        background: transparent;
+        border-color: #2c2c2c;
+        color: #b9b9b9;
+      }
+      #status { margin-top: 10px; font-size: 11px; color: #8b8b8b; white-space: pre-wrap; }
+      #status.err { color: #ff6b5a; }
+      #status.ok { color: #c6f24e; }
+    </style>
+  </head>
+  <body>
+    <header>ytdev cookie bridge</header>
+    <main>
+      <p>Uses the YouTube session already signed in to this browser. Nothing is stored by the extension.</p>
+      <button id="send">Send cookies to ytdev</button>
+      <button id="copy" class="secondary">Copy cookies instead</button>
+      <div id="status"></div>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>

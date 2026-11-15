@@ -1,0 +1,9 @@
+node_modules
+dist
+.env
+*.log
+.pid
+cloudflared/*.json
+cloudflared/cert.pem
+.vercel
+.env*

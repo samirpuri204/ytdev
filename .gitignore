@@ -1,0 +1,29 @@
+node_modules
+.next
+out
+.vercel
+.verify
+bin/
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+.env*.local
+
+# real env files — .env.example stays tracked
+.env
+.env.*
+!.env.example
+
+# python build/venv output
+cli/.venv/
+cli/build/
+cli/dist/
+cli/*.egg-info/
+__pycache__/
+*.pyc
+
+# packaged artifacts
+*.zip
+
+# worker workspace
+mac-worker/node_modules/

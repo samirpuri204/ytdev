@@ -1,0 +1,33 @@
+# Named Cloudflare Tunnel — production setup.
+#
+#   1. Authenticate once:
+#        cloudflared tunnel login
+#   2. Create the tunnel (name it whatever you like):
+#        cloudflared tunnel create ytdev-worker
+#      This writes ~/.cloudflared/<UUID>.json — that is a credential. Never commit it.
+#   3. Point a hostname at it (the domain must be on your Cloudflare account):
+#        cloudflared tunnel route dns ytdev-worker worker.example.com
+#   4. Copy this file to config.yml, replace <TUNNEL-UUID> and the hostname.
+#   5. Run:  ./start.sh --named-tunnel
+#
+# Keep the worker bound to 127.0.0.1:8787. The tunnel is the only ingress.
+
+tunnel: <TUNNEL-UUID>
+credentials-file: /Users/<you>/.cloudflared/<TUNNEL-UUID>.json
+
+# Cloudflare edge location nearest to you reduces latency to Vercel.
+# protocol: quic
+
+ingress:
+  - hostname: worker.example.com
+    service: http://127.0.0.1:8787
+    originRequest:
+      connectTimeout: 30s
+      noTLSVerify: true
+      # Video transfers are long-lived; do not cut them at the default 90s.
+      tcpKeepAlive: 30s
+      keepAliveTimeout: 300s
+  - service: http_status:404
+
+# Cloudflare's own auth is NOT used here — the worker requires its own
+# shared secret on every request. The tunnel is transport, not authentication.

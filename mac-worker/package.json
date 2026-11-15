@@ -1,0 +1,21 @@
+{
+  "name": "ytdev-mac-worker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "YTDEV extraction worker — runs yt-dlp on a residential Mac, exposed through Cloudflare Tunnel.",
+  "main": "dist/server.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/server.js",
+    "watch": "tsc -p tsconfig.json --watch",
+    "test": "node tests/run.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^22.15.3",
+    "typescript": "^5.8.3"
+  }
+}
