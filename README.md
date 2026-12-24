@@ -166,6 +166,11 @@ Post-brutalist kinetic: hairlines instead of shadows, oversized display type at 
 grain overlay, magnetic buttons, a blend-mode cursor, and scroll-linked reveals. All motion respects
 `prefers-reduced-motion`.
 
+## Related
+
+[MediaForge](https://www.mediaforge.bond) — the same idea as a self-hostable web studio: 17 platforms including
+Instagram Reels and Facebook video, FFmpeg conversions, and an open-source worker.
+
 ## Legal
 
 YTDEV hosts no media and keeps no copies after a transfer. It is a thin interface over an open-source engine.
